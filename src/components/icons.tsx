@@ -33,6 +33,7 @@ export function CategoryIcon({ category, size = 18, title = true }: { category: 
 }
 
 const UI = {
+  installer: <><path d="M10 3v9M6.500 8.500 10 12l3.500-3.500" /><path d="M4 13.500V17h12v-3.500" /></>,
   son: <><path d="M3 8v4h3l4 3.500v-11L6 8z" /><path d="M13 7.500a3.500 3.500 0 0 1 0 5M15 5a7 7 0 0 1 0 10" /></>,
   muet: <><path d="M3 8v4h3l4 3.500v-11L6 8z" /><path d="M13.500 8l4 4M17.500 8l-4 4" /></>,
   coach: <><circle cx="10" cy="6" r="3.500" /><path d="M8 9.500 6 15h8l-2-5.500M4.500 17.500h11" /></>,

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { About } from '../components/About.tsx';
+import { Install } from '../components/Install.tsx';
 import { Mascot } from '../components/pieces.tsx';
 import { choosePlayer, playerExists } from '../lib/web.ts';
 
@@ -35,6 +36,7 @@ export function WelcomeScreen() {
         </div>
         <p className="problem" role="alert">{problem}</p>
       </form>
+      <Install />
       <About />
     </main>
   );

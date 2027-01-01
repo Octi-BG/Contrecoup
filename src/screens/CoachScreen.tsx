@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Icon } from '../components/icons.tsx';
+import { Install } from '../components/Install.tsx';
 import { Mascot } from '../components/pieces.tsx';
 import { num, plural } from '../lib/format.ts';
 import { LESSONS } from '../lib/lessons.ts';
@@ -60,6 +61,8 @@ export function CoachScreen() {
           {days > 0 && <p className="streak"><Icon name="serie" size={18} />{plural(days, 'jour')} d'affilée</p>}
         </div>
       </section>
+
+      <Install />
 
       <ol className="session">
         {steps.map((s) => (
