@@ -45,7 +45,7 @@ const FACE: Record<Mood, ReactNode> = {
 /** Pionnier, la mascotte : un pion qui réagit à ce que tu fais. */
 export function Mascot({ size = 72, mood = 'calme' }: { size?: number; mood?: Mood }) {
   return (
-    <svg className={`mascot ${mood}`} viewBox="16 12 68 80" width={size} height={size * 80 / 68} aria-hidden="true" fill="#e4f25a">
+    <svg className={`mascot ${mood}`} viewBox="16 12 68 80" width={size} height={size * 80 / 68} aria-hidden="true" fill="#ffcf66">
       <path d="M41 50 32 78h36l-9-28z" /><circle cx="50" cy="36" r="21" /><rect x="32" y="53" width="36" height="8" rx="4" /><rect x="22" y="76" width="56" height="14" rx="6" />
       <g fill="none" stroke="#21142f" strokeWidth="2.800" strokeLinecap="round" strokeLinejoin="round" className="face">{FACE[mood]}</g>
     </svg>

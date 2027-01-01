@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --bg: #21142f; --panel: #2b1d3b; --raised: #3a2a4d; --line: #463359;
-  --ink: #f6f0fb; --ink-2: #bba8cf; --accent: #e4f25a; --on-accent: #21142f; --coral: #ff9d8a; --lilac: #e9dff2;
+  --ink: #f6f0fb; --ink-2: #bba8cf; --accent: #ffcf66; --on-accent: #21142f; --coral: #ff9d8a; --lilac: #e9dff2;
   --series: #9a7be6; --draw: #6d5f80; --loss: #e8664f;
   --c-theorique: #b3a6c4; --c-meilleur: #48c79c; --c-excellent: #8ed6a4; --c-bon: #bccf92;
   --c-imprecision: #f0ce58; --c-erreur: #ff9f5a; --c-gaffe: #ff7566; --c-manquee: #7fc4f5;
@@ -48,7 +48,7 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 4px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px; border: 0; border-radius: 10px; background: var(--raised); color: var(--ink); font-weight: 650; text-decoration: none; cursor: pointer; }
 .btn:hover:not(:disabled) { background: #493660; }
 .btn.primary { background: var(--accent); color: var(--on-accent); }
-.btn.primary:hover:not(:disabled) { background: #eef88a; }
+.btn.primary:hover:not(:disabled) { background: #ffe09a; }
 .btn.quiet { background: none; color: var(--ink-2); } .btn.quiet:hover:not(:disabled) { color: var(--ink); }
 .btn.small { min-height: 40px; padding: 6px 16px; }
 .btn:disabled { opacity: .45; cursor: default; }

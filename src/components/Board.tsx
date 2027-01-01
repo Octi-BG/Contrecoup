@@ -26,8 +26,8 @@ interface Props {
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MARK: Record<Mark, CSSProperties> = {
-  focus: { boxShadow: 'inset 0 0 0 4px #e4f25a' },
-  pick: { background: '#e4f25a' },
+  focus: { boxShadow: 'inset 0 0 0 4px #ffcf66' },
+  pick: { background: '#ffcf66' },
   good: { background: '#48c79c' },
   bad: { background: '#f0705c' },
 };
@@ -55,8 +55,8 @@ export function Board({ id, fen, side, lastMove, badge, arrow, marks, onMove, on
   };
 
   const styles: Record<string, CSSProperties> = {};
-  if (lastMove) for (const s of [lastMove.from, lastMove.to]) styles[s] = { background: 'rgba(214, 228, 70, .62)' };
-  if (selected) styles[selected] = { background: '#e4f25a' };
+  if (lastMove) for (const s of [lastMove.from, lastMove.to]) styles[s] = { background: 'rgba(255, 207, 102, .6)' };
+  if (selected) styles[selected] = { background: '#ffcf66' };
   for (const [s, m] of Object.entries(marks ?? {})) styles[s] = { ...styles[s], ...MARK[m] };
   for (const m of targets) {
     styles[m.to] = {
