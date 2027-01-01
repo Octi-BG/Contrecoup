@@ -2,7 +2,10 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
-execFileSync(process.execPath, ['node_modules/vite/bin/vite.js', 'build', '--mode', 'web'], { stdio: 'inherit' });
+const version = new Date().toISOString();
+execFileSync(process.execPath, ['node_modules/vite/bin/vite.js', 'build', '--mode', 'web'], { stdio: 'inherit', env: { ...process.env, SITE_VERSION: version } });
+// Lu par l'application pour se mettre à jour toute seule.
+fs.writeFileSync('site/version.json', JSON.stringify({ version }));
 fs.mkdirSync('site/engine', { recursive: true });
 for (const ext of ['js', 'wasm']) fs.copyFileSync(`node_modules/stockfish/bin/stockfish-19-lite-single.${ext}`, `site/engine/stockfish.${ext}`);
 // Le moteur est sous licence GPL : son texte l'accompagne.

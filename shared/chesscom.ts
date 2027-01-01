@@ -56,6 +56,7 @@ export class ChessComClient {
       let res: Response | null = null;
       try {
         res = await this.fetchFn(url, {
+          cache: 'no-cache', // une partie finie à l'instant doit apparaître
           headers: this.opts.email === undefined ? {} : { 'User-Agent': userAgent(this.opts.username, this.opts.email), Accept: 'application/json' },
           signal: AbortSignal.timeout(30_000),
         });

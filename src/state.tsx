@@ -45,6 +45,12 @@ export function useApp(): AppState {
   return s;
 }
 
+/** Parties plus récentes que la dernière analysée, au plus cinq. */
+export function freshGames(games: Game[], analysed: (id: string) => boolean): string[] {
+  const last = games.find((g) => analysed(g.id))?.endTime ?? 0;
+  return games.filter((g) => g.moveCount >= 10 && g.endTime > last).slice(0, 5).map((g) => g.id);
+}
+
 const evalCache: EvalCache = { lookup: api.lookupEvals, save: api.saveEvals };
 const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
@@ -72,23 +78,54 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const current = useRef<{ id: string; stop: AbortController } | null>(null);
   const engines = useRef<Engine[]>([]);
 
-  const startSync = useCallback(async () => {
+  const syncing = useRef(false);
+  const lastSync = useRef(0);
+  /** `quiet` : vérification automatique, sans message d'erreur si le réseau manque. */
+  const runSync = useCallback(async (quiet: boolean) => {
+    if (syncing.current) return;
+    syncing.current = true;
+    lastSync.current = Date.now();
+    const show = (s: SyncStatus) => setSync(quiet && s.error ? { ...s, error: null } : s);
+    const refresh = async () => {
+      const next = await api.games();
+      setGames((old) => (old.length === next.length && old[0]?.id === next[0]?.id ? old : next));
+    };
     try {
       let status = await api.sync();
-      setSync(status);
+      show(status);
       let seen = 0;
       while (status.running) {
         await new Promise((r) => setTimeout(r, 600));
         status = await api.syncStatus();
-        setSync(status);
-        if (status.done !== seen) { seen = status.done; setGames(await api.games()); }
+        show(status);
+        if (status.done !== seen) { seen = status.done; await refresh(); }
       }
-      setGames(await api.games());
+      await refresh();
     } catch (e) {
       setSync((s) => (s ? { ...s, running: false } : s));
-      setError(messageOf(e));
-    }
+      if (!quiet) setError(messageOf(e));
+    } finally { syncing.current = false; }
   }, []);
+  const startSync = useCallback(() => { void runSync(false); }, [runSync]);
+
+  // Une appli installée n'est pas relancée quand on y revient : on revérifie à chaque retour, puis régulièrement.
+  useEffect(() => {
+    if (ONLINE) return;
+    const check = (minAge: number) => {
+      if (document.visibilityState === 'visible' && Date.now() - lastSync.current > minAge) void runSync(true);
+    };
+    const back = () => check(15_000);
+    const timer = setInterval(() => check(110_000), 20_000);
+    document.addEventListener('visibilitychange', back);
+    window.addEventListener('pageshow', back);
+    window.addEventListener('online', back);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', back);
+      window.removeEventListener('pageshow', back);
+      window.removeEventListener('online', back);
+    };
+  }, [runSync]);
 
   useEffect(() => {
     void (async () => {
@@ -104,7 +141,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           coachLoaded.current = true;
           if (c) { coachRef.current = { ...emptyCoach(), ...c }; setCoach(coachRef.current); }
         }, (e) => setError(messageOf(e)));
-        if (!ONLINE) void startSync();
+        if (!ONLINE) startSync();
       } catch (e) {
         setError(messageOf(e));
         setReady(true);
@@ -154,12 +191,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     })();
   }, [queue, games, depth, book]);
 
-  // Version publique : à la première visite, quelques parties sont analysées d'office pour que le coach ait de quoi parler.
-  const started = useRef(false);
+  // Version publique : les nouvelles parties sont analysées d'office (cinq au plus), une seule fois chacune.
+  const proposed = useRef(new Set<string>());
   useEffect(() => {
-    if (!WEB || started.current || !ready || !sync || sync.running) return;
-    started.current = true;
-    if (!analyses.size) setQueue(games.filter((g) => g.moveCount >= 10).slice(0, 5).map((g) => g.id));
+    if (!WEB || !ready || !sync || sync.running) return;
+    const fresh = freshGames(games, (id) => analyses.has(id)).filter((id) => !proposed.current.has(id));
+    if (!fresh.length) return;
+    fresh.forEach((id) => proposed.current.add(id));
+    setQueue((q) => [...fresh.filter((id) => !q.includes(id)), ...q]);
   }, [ready, sync, games, analyses]);
 
   const enqueue = useCallback((ids: string[]) => {

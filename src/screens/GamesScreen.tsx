@@ -42,6 +42,9 @@ export function GamesScreen() {
             <Icon name="sync" size={18} />{sync?.running ? `Mise à jour… ${sync.total ? `${sync.done}/${sync.total}` : ''}` : 'Chercher les nouvelles'}
           </button>)}
       </div>
+      {!ONLINE && !sync?.running && sync?.lastSync && (
+        <p className="muted small-text checked">Vérifié à {new Date(sync.lastSync).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}. Chess.com met parfois quelques minutes à publier une partie finie.</p>
+      )}
       {sync?.error && <div className="alert" role="alert"><span>{sync.error}</span></div>}
 
       <div className="chips" role="group" aria-label="Résultat">

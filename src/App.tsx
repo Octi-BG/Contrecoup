@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from './components/icons.tsx';
+import { WEB } from './lib/api.ts';
 import { plural } from './lib/format.ts';
+import { watchUpdates } from './lib/update.ts';
 import { CoachScreen } from './screens/CoachScreen.tsx';
 import { GamesScreen } from './screens/GamesScreen.tsx';
 import { LessonScreen } from './screens/LessonScreen.tsx';
@@ -51,6 +53,9 @@ function Page({ page, arg }: { page: string; arg?: string }) {
 export function App() {
   const app = useApp();
   const [page = 'coach', arg] = useRoute();
+  const busy = useRef(false);
+  busy.current = FOCUS.includes(page) || app.queue.length > 0 || Boolean(app.sync?.running);
+  useEffect(() => { if (WEB) watchUpdates(() => busy.current); }, []);
   const current = app.job && app.games.find((g) => g.id === app.job!.id);
 
   return (
