@@ -21,7 +21,7 @@ export async function playerExists(name: string): Promise<boolean> {
   try {
     res = await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(name.toLowerCase())}`, { signal: AbortSignal.timeout(20_000) });
   } catch {
-    throw new Error('Impossible de joindre Chess.com. Vérifie ta connexion internet.');
+    throw new Error('Chess.com ne répond pas. Vérifie ta connexion, coupe ton VPN si tu en as un, puis réessaie.');
   }
   if (res.status === 404 || res.status === 410) return false;
   if (!res.ok) throw new Error('Chess.com ne répond pas bien pour le moment. Réessaie dans une minute.');

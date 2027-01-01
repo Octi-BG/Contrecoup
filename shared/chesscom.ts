@@ -68,7 +68,7 @@ export class ChessComClient {
       const retryable = !res || res.ok || res.status === 429 || res.status >= 500;
       const limit = res?.status === 429 ? maxTries : 3;
       if (!retryable || attempt >= limit) {
-        if (!res || res.ok) throw new ChessComError('Impossible de joindre Chess.com. Vérifie ta connexion internet.');
+        if (!res || res.ok) throw new ChessComError('Chess.com ne répond pas. Vérifie ta connexion, coupe ton VPN si tu en as un, puis réessaie.');
         if (res.status === 429) throw new ChessComError('Chess.com demande de ralentir. Réessaie dans quelques minutes.');
         throw new ChessComError(`Chess.com a répondu avec une erreur (code ${res.status}).`);
       }
