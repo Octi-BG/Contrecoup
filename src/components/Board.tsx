@@ -26,8 +26,8 @@ interface Props {
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MARK: Record<Mark, CSSProperties> = {
-  focus: { boxShadow: 'inset 0 0 0 4px #ffcf66' },
-  pick: { background: '#ffcf66' },
+  focus: { boxShadow: 'inset 0 0 0 4px #e4f25a' },
+  pick: { background: '#e4f25a' },
   good: { background: '#48c79c' },
   bad: { background: '#f0705c' },
 };
@@ -55,15 +55,15 @@ export function Board({ id, fen, side, lastMove, badge, arrow, marks, onMove, on
   };
 
   const styles: Record<string, CSSProperties> = {};
-  if (lastMove) for (const s of [lastMove.from, lastMove.to]) styles[s] = { background: 'rgba(255, 207, 102, .6)' };
-  if (selected) styles[selected] = { background: '#ffcf66' };
+  if (lastMove) for (const s of [lastMove.from, lastMove.to]) styles[s] = { background: 'rgba(214, 228, 70, .62)' };
+  if (selected) styles[selected] = { background: '#e4f25a' };
   for (const [s, m] of Object.entries(marks ?? {})) styles[s] = { ...styles[s], ...MARK[m] };
   for (const m of targets) {
     styles[m.to] = {
       ...styles[m.to],
       backgroundImage: m.captured
-        ? 'radial-gradient(circle, transparent 60%, rgba(28, 18, 38, .45) 62%)'
-        : 'radial-gradient(circle, rgba(28, 18, 38, .45) 18%, transparent 20%)',
+        ? 'radial-gradient(circle, transparent 60%, rgba(33, 20, 47, .45) 62%)'
+        : 'radial-gradient(circle, rgba(33, 20, 47, .45) 18%, transparent 20%)',
     };
   }
 
@@ -87,8 +87,8 @@ export function Board({ id, fen, side, lastMove, badge, arrow, marks, onMove, on
         animationDurationInMs: 180,
         squareStyles: styles,
         boardStyle: { backgroundColor: '#b9a5d6' }, // évite un filet sombre entre deux cases
-        darkSquareStyle: { backgroundColor: '#8f73b8' },
-        lightSquareStyle: { backgroundColor: '#e9dff4' },
+        darkSquareStyle: { backgroundColor: '#8a6fae' },
+        lightSquareStyle: { backgroundColor: '#e9dff2' },
         alphaNotationStyle: { position: 'absolute', right: 2, bottom: 0, fontSize: 10, lineHeight: 1.1 },
         numericNotationStyle: { position: 'absolute', left: 2, top: 1, fontSize: 10, lineHeight: 1.1 },
         darkSquareNotationStyle: { color: '#f3ecfa' },

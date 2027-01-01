@@ -16,16 +16,16 @@ export function PuzzleHub() {
   return (
     <>
       <div className="page-head"><Mascot size={46} /><h1>Puzzles</h1><p className="level">Ton niveau <b>{coach.rating}</b></p></div>
-      <div className="modes">
-        <a className="mode big" href="#tactique"><Icon name="puzzles" size={34} /><span><b>Tactique</b><small>Des puzzles à ton niveau, qui s'adaptent à tes réussites</small></span></a>
-        <a className="mode radar" href="#radar"><Icon name="radar" size={34} /><span><b>Radar</b><small>Quelles pièces peux-tu perdre ? Contre l'inattention</small></span></a>
-        <a className="mode gaffes" href="#rejouer"><Icon name="rejouer" size={34} /><span><b>Tes gaffes</b><small>Reviens juste avant l'erreur et trouve mieux</small></span></a>
-      </div>
+      <a className="btn primary wide-btn" href="#tactique">Faire un puzzle</a>
+      <ul className="session">
+        <li><a href="#radar"><span><b>Radar</b><small>Quelles pièces peux-tu perdre ? L'exercice contre l'inattention</small></span><Icon name="suiv" /></a></li>
+        <li><a href="#rejouer"><span><b>Tes gaffes</b><small>Reviens juste avant l'erreur et trouve mieux</small></span><Icon name="suiv" /></a></li>
+      </ul>
       <section className="block">
         <h2>Travailler un thème</h2>
         <div className="themes">
-          <a href="#tactique-milieu">Milieu de partie</a>
-          {Object.entries(THEMES).map(([id, t]) => <a key={id} href={`#tactique-${id}`}>{t.label}</a>)}
+          <a href="#tactique-milieu">Milieu de partie<Icon name="suiv" /></a>
+          {Object.entries(THEMES).map(([id, t]) => <a key={id} href={`#tactique-${id}`}>{t.label}<Icon name="suiv" /></a>)}
         </div>
       </section>
       {results.length > 0 && <p className="muted">{clean} trouvés du premier coup sur {results.length}.</p>}

@@ -36,18 +36,18 @@ export const PIECES: PieceRenderObject = Object.fromEntries(
 
 export type Mood = 'calme' | 'content' | 'oups' | 'pense';
 const FACE: Record<Mood, ReactNode> = {
-  calme: <><circle cx="43" cy="35" r="3.200" fill="#2a1738" /><circle cx="58" cy="35" r="3.200" fill="#2a1738" /><path d="M45 44q5.500 4.500 11 0" /></>,
-  content: <><path d="M39 36q4-6 8 0M54 36q4-6 8 0" /><path d="M43 41.500q7.500 11 15 0z" fill="#2a1738" /></>,
-  oups: <><circle cx="43" cy="35" r="3.200" fill="#2a1738" /><circle cx="58" cy="35" r="3.200" fill="#2a1738" /><path d="M45 47q5.500-5 11 0M38 28l6-2M63 28l-6-2" /></>,
-  pense: <><circle cx="45" cy="32" r="3.200" fill="#2a1738" /><circle cx="60" cy="32" r="3.200" fill="#2a1738" /><path d="M47 45h8" /></>,
+  calme: <><circle cx="43" cy="35" r="3.200" fill="#21142f" /><circle cx="58" cy="35" r="3.200" fill="#21142f" /><path d="M45 44q5.500 4.500 11 0" /></>,
+  content: <><path d="M39 36q4-6 8 0M54 36q4-6 8 0" /><path d="M43 41.500q7.500 11 15 0z" fill="#21142f" /></>,
+  oups: <><circle cx="43" cy="35" r="3.200" fill="#21142f" /><circle cx="58" cy="35" r="3.200" fill="#21142f" /><path d="M45 47q5.500-5 11 0M38 28l6-2M63 28l-6-2" /></>,
+  pense: <><circle cx="45" cy="32" r="3.200" fill="#21142f" /><circle cx="60" cy="32" r="3.200" fill="#21142f" /><path d="M47 45h8" /></>,
 };
 
 /** Pionnier, la mascotte : un pion qui réagit à ce que tu fais. */
 export function Mascot({ size = 72, mood = 'calme' }: { size?: number; mood?: Mood }) {
   return (
-    <svg className={`mascot ${mood}`} viewBox="16 12 68 80" width={size} height={size * 80 / 68} aria-hidden="true" fill="#ffcf66">
+    <svg className={`mascot ${mood}`} viewBox="16 12 68 80" width={size} height={size * 80 / 68} aria-hidden="true" fill="#e4f25a">
       <path d="M41 50 32 78h36l-9-28z" /><circle cx="50" cy="36" r="21" /><rect x="32" y="53" width="36" height="8" rx="4" /><rect x="22" y="76" width="56" height="14" rx="6" />
-      <g fill="none" stroke="#2a1738" strokeWidth="2.800" strokeLinecap="round" strokeLinejoin="round" className="face">{FACE[mood]}</g>
+      <g fill="none" stroke="#21142f" strokeWidth="2.800" strokeLinecap="round" strokeLinejoin="round" className="face">{FACE[mood]}</g>
     </svg>
   );
 }

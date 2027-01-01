@@ -43,57 +43,63 @@ export function CoachScreen() {
   const day = dayOf(app.coach);
   const days = streak(app.coach);
   const steps = [
-    { name: 'Radar', text: 'Repère tes pièces en danger', icon: 'radar', link: '#radar', done: day.radar, goal: GOALS.radar },
-    { name: 'Puzzles', text: 'Trouve le coup gagnant', icon: 'puzzles', link: '#tactique', done: day.puzzles, goal: GOALS.puzzles },
-    { name: 'Tes gaffes', text: 'Corrige tes propres erreurs', icon: 'rejouer', link: '#rejouer', done: day.gaffes, goal: GOALS.gaffes },
+    { name: 'Radar', text: 'Repère tes pièces en danger', link: '#radar', done: day.radar, goal: GOALS.radar },
+    { name: 'Puzzles', text: 'Trouve le coup gagnant', link: '#tactique', done: day.puzzles, goal: GOALS.puzzles },
+    { name: 'Tes gaffes', text: 'Corrige tes propres erreurs', link: '#rejouer', done: day.gaffes, goal: GOALS.gaffes },
   ] as const;
   const next = steps.find((s) => s.done < s.goal);
   const lesson = LESSONS.find((l) => !app.coach.lessons[l.id]);
+  const begun = steps.some((s) => s.done > 0);
+  const [top, ...others] = advice;
   const learned = LESSONS.filter((l) => app.coach.lessons[l.id]).length;
 
   return (
     <>
       <section className="hero">
-        <Mascot size={96} mood={next ? 'calme' : 'content'} />
         <div>
-          <h1>{next ? (steps.some((s) => s.done) ? 'On continue ?' : 'Ta séance du jour') : 'Séance terminée, bravo !'}</h1>
-          <p>{next ? 'Une dizaine de minutes, dans cet ordre. Régulier vaut mieux que long.' : 'Va jouer une partie en 10 minutes et applique la routine des 3 questions.'}</p>
+          <h1>{next ? (begun ? 'On continue ?' : 'Dix minutes et on joue mieux') : 'Séance terminée, bravo !'}</h1>
+          <p>{next ? 'Ta séance du jour est prête.' : 'Va jouer une partie en 10 minutes avec la routine des 3 questions.'}</p>
           {days > 0 && <p className="streak"><Icon name="serie" size={18} />{plural(days, 'jour')} d'affilée</p>}
         </div>
+        <Mascot size={218} mood={next ? 'calme' : 'content'} />
       </section>
-
-      <Install />
+      <a className="btn primary wide-btn" href={next ? next.link : lesson ? `#lecon-${lesson.id}` : '#tactique'}>
+        {next ? `${begun ? 'Continuer' : 'Commencer'} : ${next.name.toLowerCase()}` : lesson ? 'Suivre une leçon' : 'Encore des puzzles'}
+      </a>
 
       <ol className="session">
         {steps.map((s) => (
-          <li key={s.name} className={s.done >= s.goal ? 'done' : s === next ? 'next' : undefined}>
+          <li key={s.name} className={s.done >= s.goal ? 'done' : undefined}>
             <a href={s.link}>
-              <Icon name={s.done >= s.goal ? 'ok' : s.icon} size={26} />
               <span><b>{s.name}</b><small>{s.text}</small></span>
-              <span className="dots" role="img" aria-label={`${s.done} sur ${s.goal}`}>
-                {Array.from({ length: s.goal }, (_, i) => <i key={i} className={i < s.done ? 'on' : undefined} />)}
-              </span>
+              <span className="count">{s.done >= s.goal ? <><Icon name="ok" size={20} /><span className="sr">Terminé</span></> : `${s.done} sur ${s.goal}`}</span>
             </a>
           </li>
         ))}
       </ol>
+      <Install />
 
-      {advice.length > 0 ? (
-        <section className="block">
-          <h2>Ce que tes parties m'apprennent</h2>
-          <div className="advice">
-            {advice.map((a) => (
-              <article key={a.title}>
-                <h3>{a.title}</h3>
-                <p>{a.text}</p>
-                <a className="btn" href={a.link}>{a.action}</a>
-              </article>
-            ))}
-          </div>
-          <p className="muted small-text">D'après {plural(played.length, 'partie analysée', 'parties analysées')}.</p>
-        </section>
+      {top ? (
+        <>
+          <section className="band">
+            <h2>{top.title}</h2>
+            <p>{top.text}</p>
+            <a href={top.link}>{top.action}</a>
+          </section>
+          {others.length > 0 && (
+            <section className="block">
+              <h2>À travailler ensuite</h2>
+              <div className="advice">
+                {others.map((o) => (
+                  <article key={o.title}><h3>{o.title}</h3><p>{o.text}</p><a href={o.link}>{o.action}</a></article>
+                ))}
+              </div>
+              <p className="muted small-text">D'après {plural(played.length, 'partie analysée', 'parties analysées')}.</p>
+            </section>
+          )}
+        </>
       ) : (
-        <section className="block"><h2>Ton diagnostic</h2><p>{app.job || app.sync?.running ? 'Je lis tes parties, mon diagnostic arrive. Commence par une leçon en attendant.' : <>Analyse quelques parties et je te dirai quoi travailler en premier. <a href="#parties">Voir mes parties</a></>}</p></section>
+        <section className="band"><h2>Ton diagnostic</h2><p>{app.job || app.sync?.running ? 'Je lis tes parties, mon diagnostic arrive. Commence par une leçon en attendant.' : <>Analyse quelques parties et je te dirai quoi travailler en premier. <a href="#parties">Voir mes parties</a></>}</p></section>
       )}
 
       <section className="block">
